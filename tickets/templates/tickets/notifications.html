@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | ResolveX</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #1e40af;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .notification {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>🔔 Notifications</h2>
+    <p>Stay updated with your support tickets</p>
+</div>
+
+<div class="container">
+
+    {% for notification in notifications %}
+        <div class="notification">
+            <p>{{ notification.message }}</p>
+
+            <span class="date">
+                {{ notification.created_at|date:"d M Y, h:i A" }}
+            </span>
+
+            {% if notification.complaint %}
+                <br>
+                <a class="btn" href="{% url 'ticket_details' notification.complaint.pk %}">
+                    View Ticket
+                </a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <div class="empty">
+            No notifications yet.
+        </div>
+    {% endfor %}
+
+    <a class="btn" href="{% url 'customer_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

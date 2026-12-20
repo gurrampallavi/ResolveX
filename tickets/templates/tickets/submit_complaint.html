@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint | ResolveX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fdfa;
+        }
+
+        .navbar {
+            background: #113d3b;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        h2 {
+            color: #0f766e;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #113d3b;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid #0d9488;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #115e59;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #0f766e;
+            text-decoration: none;
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                margin: 20px 15px;
+                padding: 20px;
+            }
+        }
+        body{
+    background:#f1f5f9;
+    color:#0f172a;
+    font-family:'Segoe UI',Arial,sans-serif;
+}
+
+nav{
+    background:#0f172a;
+    color:white;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#818cf8;
+}
+
+.container{
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:18px;
+    box-shadow:0 8px 30px rgba(15,23,42,.08);
+}
+
+h1,h2{
+    color:#0f172a;
+}
+
+.subtitle{
+    color:#64748b;
+}
+
+label{
+    color:#334155;
+    font-weight:600;
+}
+
+input,select,textarea{
+    background:#f8fafc;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    padding:12px;
+}
+
+input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:#4f46e5;
+    box-shadow:0 0 0 3px #e0e7ff;
+}
+
+button{
+    background:#4f46e5;
+    color:white;
+    border-radius:9px;
+    font-weight:600;
+    padding:14px;
+    transition:.2s;
+}
+
+button:hover{
+    background:#4338ca;
+}
+
+.back{
+    color:#4f46e5;
+    font-weight:600;
+}
+
+.back:hover{
+    text-decoration:underline;
+}
+.navbar{
+    background:#0f172a;
+    color:white;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a class="logo" href="{% url 'home' %}">
+            Resolve<span style="color:#818cf8;">X</span>
+        </a>
+
+        <span>Welcome, {{ user.username }}</span>
+    </div>
+
+    <div class="container">
+
+        <h2>Submit a Complaint</h2>
+
+        <p class="subtitle">
+            Describe your issue. Our support team is here to help.
+        </p>
+        {% if order %}
+<div style="background:#eff6ff; padding:15px; border-radius:10px; margin-bottom:20px;">
+    <h3>Order Details</h3>
+    <p>Order ID: #{{ order.id }}</p>
+    <p>Product: {{ order.product.name }}</p>
+    <p>Status: {{ order.status }}</p>
+</div>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data"
+      action="{% url 'submit_complaint' %}{% if order %}?order_id={{ order.id }}{% endif %}">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Submit Complaint
+    </button>
+</form>         
+        <a class="back" href="{% url 'home' %}">
+            Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

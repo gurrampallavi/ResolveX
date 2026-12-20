@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopora | Shop Smart. Live Better.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#1e293b}
+header{background:#fff;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.logo{font-size:32px;font-weight:bold;color:#4f46e5}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#334155;text-decoration:none;font-weight:bold}
+nav a:hover{color:#4f46e5}
+.hero{background:linear-gradient(120deg,#312e81,#6366f1);color:white;text-align:center;padding:60px 20px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0}
+.hero a{display:inline-block;background:white;color:#4338ca;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold}
+main{width:90%;max-width:1320px;margin:35px auto}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 4px 15px #00000012;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.image{height:180px;background:#eef2ff;border-radius:8px;display:grid;place-items:center;overflow:hidden;color:#4338ca;font-size:46px}
+.image img{width:100%;height:180px;object-fit:contain}
+.category{color:#4f46e5;font-size:13px;font-weight:bold;margin-bottom:0}
+h3{margin:10px 0}
+.desc{color:#64748b;font-size:14px;line-height:1.6;flex:1}
+.price{font-size:24px;font-weight:bold;color:#15803d;margin:8px 0}
+.stock{color:#15803d;font-size:14px}
+.unavailable{color:#b91c1c;font-size:14px}
+.support{margin-top:40px;text-align:center;background:#e0e7ff;padding:30px;border-radius:12px}
+.support a{display:inline-block;background:#4338ca;color:white;text-decoration:none;padding:12px 24px;border-radius:8px}
+footer{background:#0f172a;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Shopora</div>
+<nav>
+<a href="/shop/">Home</a>
+<a href="#products">Products</a>
+<a href="/">Customer Support</a>
+{% if user.is_authenticated %}
+<a href="{% url 'my_orders' %}">My Orders</a>
+<span>Hi, {{ user.username }}</span>
+{% else %}
+<a href="/login/">Login</a>
+{% endif %}
+</nav>
+</header>
+<section class="hero">
+<h1>Shop Smart. Live Better.</h1>
+<p>Discover your favourite products at great prices.</p>
+<a href="#products">Explore Products</a>
+</section>
+<main>
+    {% for message in messages %}
+<div style="background:#e0e7ff;padding:15px;border-radius:8px;margin-bottom:20px;">
+    {{ message }}
+</div>
+{% endfor %}
+<h2 id="products">Explore Our Products</h2>
+<div class="products">
+{% for product in products %}
+<article class="card">
+<div class="image">
+{% if product.image_url %}
+<img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+{% elif product.name == 'Smart Watch' %}
+<span aria-label="Watch">⌚</span>
+{% elif product.category == 'Electronics' %}
+<span aria-label="Electronics">🎧</span>
+{% elif product.category == 'Fashion' %}
+<span aria-label="Fashion">👕</span>
+{% elif product.category == 'Footwear' %}
+<span aria-label="Footwear">👟</span>
+{% elif product.category == 'Accessories' %}
+<span aria-label="Accessories">🎒</span>
+{% else %}
+<span aria-label="Product">📦</span>
+{% endif %}
+</div>
+<p class="category">{{ product.category }}</p>
+<h3>{{ product.name }}</h3>
+<p class="desc">{{ product.description }}</p>
+<p class="price">₹{{ product.price|floatformat:2 }}</p>
+{% if product.stock > 0 %}
+<p class="stock">In stock · {{ product.stock }} available</p>
+<form method="POST" action="{% url 'place_order' product.id %}">
+    {% csrf_token %}
+    <input type="hidden" name="order_token" value="{{ product.order_token }}">
+    <button type="submit" style="background:#4f46e5;color:white;border:0;padding:12px;width:100%;border-radius:8px;cursor:pointer;">
+        Buy Now
+    </button>
+</form>
+{% else %}
+<p class="unavailable">Out of stock</p>
+{% endif %}
+</article>
+{% empty %}
+<p>No products available yet.</p>
+{% endfor %}
+</div>
+<section class="support">
+<h2>Need Help?</h2>
+<p>Visit ResolveX to raise and track customer complaints.</p>
+<a href="/">Contact Customer Support</a>
+</section>
+</main>
+<footer>Shopora | Demo Shopping Website</footer>
+</body>
+</html>

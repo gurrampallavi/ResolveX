@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ResolveX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fdfa;
+            color: #113d3b;
+        }
+
+        nav {
+            background: #113d3b;
+            color: white;
+            padding: 20px 6%;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0f766e;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #115e59;
+        }
+
+        a {
+            color: #0f766e;
+            text-decoration: none;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .errorlist {
+            color: #dc2626;
+            font-size: 14px;
+        }
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f1f5f9;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #0f172a;
+}
+
+nav {
+    background: #0f172a;
+    color: white;
+    padding: 20px 6%;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.container {
+    width: 92%;
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(15,23,42,0.10);
+}
+
+h2 {
+    color: #0f172a;
+    font-size: 30px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #64748b;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+button[type="submit"] {
+    background: #4f46e5;
+    color: white;
+    border-radius: 8px;
+    padding: 14px;
+    font-weight: 600;
+}
+
+button[type="submit"]:hover {
+    background: #4338ca;
+}
+
+a {
+    color: #4f46e5;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.links {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 15px;
+}
+    </style>
+</head>
+
+<body>
+
+    <nav>Resolve<span style="color:#818cf8;">X</span></nav>
+
+    <div class="container">
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Login to your ResolveX account
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <p style="text-align:right;">
+    <a href="{% url 'password_reset' %}">
+        Forgot Password?
+    </a>
+</p>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="links">
+            <p>Don't have an account?
+                <a href="{% url 'register' %}">Register</a>
+            </p>
+
+            <a href="{% url 'home' %}">Back to Home</a>
+        </div>
+
+    </div>
+    <script>const password = document.getElementById("id_password");
+
+if (password) {
+    const wrapper = document.createElement("div");
+    wrapper.style.position = "relative";
+
+    password.parentNode.insertBefore(wrapper, password);
+    wrapper.appendChild(password);
+
+    password.style.paddingRight = "45px";
+    password.style.boxSizing = "border-box";
+
+    const eye = document.createElement("button");
+    eye.type = "button";
+
+    function eyeIcon(hidden) {
+        return `
+            <svg width="22" height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7
+                10 7 10 7-3.5 7-10 7
+                S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                ${hidden ? '<path d="M3 3l18 18"/>' : ''}
+            </svg>`;
+    }
+
+    eye.innerHTML = eyeIcon(false);
+    eye.setAttribute("aria-label", "Show password");
+
+    eye.style.cssText = `
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        width: auto;
+        padding: 0;
+        margin: 0;
+        color: #0f766e;
+        cursor: pointer;
+        display: flex;
+    `;
+
+    wrapper.appendChild(eye);
+
+    eye.onclick = function () {
+        const hidden = password.type === "password";
+        password.type = hidden ? "text" : "password";
+        eye.innerHTML = eyeIcon(hidden);
+
+        eye.setAttribute("aria-label",
+            hidden ? "Hide password" : "Show password");
+    };
+}
+</script>
+
+</body>
+</html>

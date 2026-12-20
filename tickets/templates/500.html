@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Error | ResolveX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fdfa;
+            color: #113d3b;
+        }
+
+        nav {
+            background: #113d3b;
+            color: white;
+            padding: 20px 5%;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            max-width: 550px;
+            width: 100%;
+            padding: 45px 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #d1e5e2;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .error-code {
+            font-size: 90px;
+            font-weight: bold;
+            color: #d97706;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 12px 0;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0f766e;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #115e59;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>ResolveX</nav>
+
+<div class="container">
+    <div class="card">
+
+        <svg width="70" height="70"
+             viewBox="0 0 24 24"
+             fill="none" stroke="#d97706"
+             stroke-width="1.5"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M10.3 3.8L2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.8a2 2 0 0 0-3.4 0z"/>
+            <path d="M12 9v4"/>
+            <circle cx="12" cy="17" r="0.5"/>
+
+        </svg>
+
+        <div class="error-code">500</div>
+
+        <h1>Something Went Wrong</h1>
+
+        <p>
+            We are experiencing an unexpected
+            server error.
+        </p>
+
+        <p>
+            Please try again later.
+            We apologize for the inconvenience.
+        </p>
+
+        <a href="/" class="button">
+            &larr; Back to Home
+        </a>
+
+    </div>
+</div>
+
+<footer>
+    &copy; {% now "Y" %} ResolveX | Customer Support System
+</footer>
+
+</body>
+</html>

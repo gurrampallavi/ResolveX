@@ -1,0 +1,140 @@
+{% extends "admin/base_site.html" %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        Resolve<span style="color:#818cf8;">X</span>
+        <small> | Admin Panel</small>
+    </a>
+</div>
+
+{% if not user.is_authenticated %}
+    {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+{% block userlinks %}
+    {% if user.is_superuser %}
+        <a href="{% url 'admin_analytics' %}"
+           style="background:#2563eb;
+                  color:white;
+                  padding:8px 15px;
+                  border-radius:7px;
+                  font-weight:bold;
+                  text-decoration:none;
+                  margin-right:15px;">
+            Analytics Dashboard
+        </a>
+    {% endif %}
+    {{ block.super }}
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+:root,
+html[data-theme="light"],
+html[data-theme="dark"]{
+    --primary:#4f46e5;
+    --secondary:#0f172a;
+    --accent:#ffffff;
+    --header-bg:#0f172a;
+    --header-color:#ffffff;
+    --header-link-color:#ffffff;
+    --breadcrumbs-bg:#312e81;
+    --breadcrumbs-fg:#e0e7ff;
+    --breadcrumbs-link-fg:#ffffff;
+    --button-bg:#4f46e5;
+    --button-hover-bg:#4338ca;
+    --default-button-bg:#4f46e5;
+    --default-button-hover-bg:#4338ca;
+}
+
+body{
+    font-family:'Segoe UI',Arial,sans-serif;
+}
+
+#header{
+    background:#0f172a;
+    padding:20px 30px;
+}
+#header #logout-form button {
+    background: #0284c7;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#header #logout-form button:hover {
+    background: #0369a1;
+}
+
+#site-name a{
+    color:white;
+    font-size:28px;
+    font-weight:800;
+}
+
+#site-name small{
+    font-size:14px;
+    font-weight:500;
+    color:#cbd5e1;
+}
+
+.module h2,
+.module caption{
+    background:#4f46e5;
+    color:white;
+    padding:12px;
+    border-radius:6px 6px 0 0;
+}
+
+.module{
+    border-radius:10px;
+}
+
+div.breadcrumbs{
+    background:#312e81;
+    padding:14px 30px;
+}
+
+.button,
+input[type="submit"],
+input[type="button"]{
+    border-radius:7px;
+}
+
+#content{
+    padding:25px;
+}
+
+#content h1{
+    font-weight:700;
+}
+
+#result_list th,
+#result_list td{
+    padding:12px 10px;
+}
+
+#changelist-filter{
+    border-radius:10px;
+}
+
+#content-related{
+    border-radius:10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:2px solid #818cf8;
+}
+
+</style>
+
+{% endblock %}

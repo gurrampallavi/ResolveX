@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResolveX | Customer Support</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+nav {
+    background: #0f172a;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #818cf8;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu a, .username {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    color: #a5b4fc;
+}
+
+.btn {
+    display: inline-block;
+    background: #4f46e5;
+    color: white !important;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: white;
+    color: #4f46e5 !important;
+    border: 1px solid #4f46e5;
+}
+
+.btn-outline:hover {
+    background: #eef2ff;
+}
+
+.hero {
+    padding: 75px 8%;
+    background: linear-gradient(120deg, #eef2ff, #ffffff);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #4f46e5;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.preview {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(79,70,229,0.12);
+}
+
+.preview h3 {
+    margin-top: 0;
+}
+
+.preview small {
+    color: #64748b;
+}
+
+.ticket-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 12px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.ticket-row strong {
+    font-size: 14px;
+}
+
+.ticket-row p {
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+.ticket-icon {
+    background: #e0e7ff;
+    color: #4f46e5;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.badge {
+    margin-left: auto;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.open {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.progress {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.section {
+    padding: 65px 7%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #64748b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(15,23,42,0.08);
+}
+
+.card-icon {
+    display: inline-flex;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    font-size: 21px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+    min-height: 55px;
+}
+
+.card a {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.support-box {
+    background: #0f172a;
+    color: white;
+    border-radius: 20px;
+    padding: 45px;
+    text-align: center;
+}
+
+.support-box p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 35px 7%;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer h2 {
+    color: white;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    .preview {
+        padding: 18px;
+    }
+
+    .ticket-row {
+        flex-wrap: wrap;
+    }
+
+    .support-box {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{% url 'home' %}" class="logo">
+        Resolve<span>X</span>
+    </a>
+
+    <div class="menu">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#services">Services</a>
+        <a href="#support">Support</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'customer_dashboard' %}">My Complaints</a>
+
+            {% for group in user.groups.all %}
+                {% if group.name == 'Support Agents' %}
+                    <a href="{% url 'agent_dashboard' %}">Agent Dashboard</a>
+                {% endif %}
+            {% endfor %}
+
+            <span class="username">
+                Welcome, {{ user.username }}
+            </span>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="btn" type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="btn">Register</a>
+
+        {% endif %}
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div>
+        <span class="tag">SMART CUSTOMER SUPPORT</span>
+
+        <h1>
+            Your Problems.<br>
+            <span>Our Priority.</span>
+        </h1>
+
+        <p>
+            Welcome to ResolveX, your trusted platform for
+            customer complaint management. Submit complaints,
+            track your tickets and get reliable support
+            in one place.
+        </p>
+
+        <div class="actions">
+            <a href="{% url 'submit_complaint' %}" class="btn">
+                Submit Complaint
+            </a>
+
+            <a href="{% url 'customer_dashboard' %}" class="btn btn-outline">
+                Track Ticket
+            </a>
+        </div>
+    </div>
+
+    <div class="preview">
+        <h3>Ticket Overview</h3>
+        <small>Sample ticket tracking preview</small>
+
+        <div class="ticket-row">
+            <div class="ticket-icon">01</div>
+            <div>
+                <strong>Product Complaint</strong>
+                <p>Complaint received</p>
+            </div>
+            <span class="badge open">Open</span>
+        </div>
+
+        <div class="ticket-row">
+            <div class="ticket-icon">02</div>
+            <div>
+                <strong>Payment Issue</strong>
+                <p>Support team working</p>
+            </div>
+            <span class="badge progress">In Progress</span>
+        </div>
+
+        <div class="ticket-row">
+            <div class="ticket-icon">03</div>
+            <div>
+                <strong>Technical Issue</strong>
+                <p>Successfully resolved</p>
+            </div>
+            <span class="badge resolved">Resolved</span>
+        </div>
+    </div>
+
+</section>
+
+<section class="section" id="services">
+
+    <div class="heading">
+        <h2>How can we help you?</h2>
+        <p>Everything you need for a better support experience.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="5" y="3" width="14" height="18" rx="2"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+            </div>
+            <h3>Raise a Complaint</h3>
+            <p>Register your complaint quickly and receive a unique ticket ID.</p>
+            <a href="{% url 'submit_complaint' %}">Get Started &rarr;</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="10" cy="10" r="6"/>
+                    <path d="m15 15 6 6"/>
+                </svg>
+            </div>
+            <h3>Track Your Ticket</h3>
+            <p>View complaint details and follow the current resolution status.</p>
+            <a href="{% url 'customer_dashboard' %}">Track Now &rarr;</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+                    <rect x="3" y="12" width="4" height="7" rx="2"/>
+                    <rect x="17" y="12" width="4" height="7" rx="2"/>
+                </svg>
+            </div>
+            <h3>Customer Support</h3>
+            <p>Get assistance through our complaint and ticket management system.</p>
+            <a href="#support">Learn More &rarr;</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="support">
+    <div class="support-box">
+        <h2>Need Assistance?</h2>
+        <p>
+            Your concerns matter to us. Raise a support ticket
+            and follow its progress until resolution.
+        </p>
+        <a href="{% url 'submit_complaint' %}" class="btn">
+            Get Support
+        </a>
+    </div>
+</section>
+
+<footer>
+    <h2>ResolveX</h2>
+    <p>Customer Complaint & Ticket Management System</p>
+    <p>&copy; {% now "Y" %} ResolveX. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
