@@ -83,7 +83,7 @@ DATABASES = {
         'ENGINE': 'mysql.connector.django',
         'NAME': 'resolvex_db',
         'USER': 'root',
-        'PASSWORD': os.environ.get('RESOLVEX_DB_PASSWORD', ''),
+        'PASSWORD': config('RESOLVEX_DB_PASSWORD'),
         'HOST': 'localhost',
         'PORT': '3306',
         'OPTIONS': {
