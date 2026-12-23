@@ -45,6 +45,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -81,11 +82,11 @@ import os
 DATABASES = {
     'default': {
         'ENGINE': 'mysql.connector.django',
-        'NAME': 'resolvex_db',
-        'USER': 'root',
+        'NAME': config('RESOLVEX_DB_NAME', default='resolvex_db'),
+        'USER': config('RESOLVEX_DB_USER', default='root'),
         'PASSWORD': config('RESOLVEX_DB_PASSWORD'),
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'HOST': config('RESOLVEX_DB_HOST', default='localhost'),
+        'PORT': config('RESOLVEX_DB_PORT', default='3306'),
         'OPTIONS': {
             'use_pure': True,
         },

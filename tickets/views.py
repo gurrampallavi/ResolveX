@@ -70,6 +70,21 @@ def submit_complaint(request):
             complaint = form.save(commit=False)
             complaint.customer = request.user
             complaint.order = order
+            from django.contrib.auth import get_user_model
+
+            agents = get_user_model().objects.filter(
+                groups__name='Support Agents',
+                is_active=True
+            )
+
+            if agents.exists():
+                complaint.assigned_to = min(
+                    agents,
+                    key=lambda agent: Complaint.objects.filter(
+                        assigned_to=agent,
+                        status__in=['Open', 'In Progress']
+                    ).count()
+                )
             complaint.save()
             from .models import TicketActivity
 
@@ -482,3 +497,219 @@ def notifications(request):
         'tickets/notifications.html',
         {'notifications': notifications}
     )
+
+@login_required(login_url='login')
+@require_POST
+def reopen_complaint(request, pk):
+    from django.db import transaction
+    from .models import TicketActivity, Notification
+
+    with transaction.atomic():
+        complaint = get_object_or_404(
+            Complaint.objects.select_for_update(),
+            pk=pk,
+            customer=request.user
+        )
+
+        if complaint.status == 'Closed':
+            from django.utils import timezone
+
+            complaint.status = 'Open'
+            complaint.reopened_at = timezone.now()
+            complaint.save(
+                update_fields=['status', 'reopened_at', 'updated_at']
+            )
+
+            TicketActivity.objects.create(
+                complaint=complaint,
+                performed_by=request.user,
+                action='Complaint reopened by customer'
+            )
+
+            Notification.objects.create(
+                user=request.user,
+                complaint=complaint,
+                message=f'Ticket {complaint.ticket_id} has been reopened.'
+            )
+
+    return redirect(f'/ticket/{pk}/')
+
+@login_required(login_url='login')
+def download_pdf_report(request):
+    from django.http import HttpResponse, HttpResponseForbidden
+    from django.utils import timezone
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import (
+        SimpleDocTemplate, Paragraph, Spacer,
+        Table, TableStyle
+    )
+
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("Access Denied")
+
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = (
+        'attachment; filename="ResolveX_Report.pdf"'
+    )
+    response['Cache-Control'] = 'no-store'
+
+    complaints = list(
+        Complaint.objects.all().order_by('-created_at')
+    )
+
+    doc = SimpleDocTemplate(
+        response,
+        pagesize=A4,
+        title="ResolveX Complaint Report"
+    )
+
+    styles = getSampleStyleSheet()
+    styles['Title'].textColor = colors.HexColor('#2563eb')
+
+    elements = [
+        Paragraph("ResolveX Complaint Report", styles['Title']),
+        Spacer(1, 12),
+        Paragraph(
+            timezone.localtime().strftime(
+                "Generated: %d %b %Y, %I:%M %p %Z"
+            ),
+            styles['Normal']
+        ),
+        Spacer(1, 12),
+        Paragraph(
+            f"Total Complaints: {len(complaints)}",
+            styles['Heading2']
+        ),
+    ]
+
+    for status in ['Open', 'In Progress', 'Resolved', 'Closed']:
+        count = sum(c.status == status for c in complaints)
+        elements.append(
+            Paragraph(f"{status}: {count}", styles['Normal'])
+        )
+
+    elements.append(Spacer(1, 20))
+
+    data = [['Ticket ID', 'Status', 'Priority', 'Category']]
+
+    for complaint in complaints:
+        data.append([
+            complaint.ticket_id,
+            complaint.status,
+            complaint.priority,
+            complaint.category
+        ])
+
+    table = Table(
+        data,
+        colWidths=[110, 110, 90, 110],
+        repeatRows=1
+    )
+
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#2563eb')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('FONTSIZE', (0, 0), (-1, -1), 10),
+        ('TOPPADDING', (0, 0), (-1, -1), 8),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+        ('ROWBACKGROUNDS', (0, 1), (-1, -1),
+         [colors.white, colors.HexColor('#eff6ff')]),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.lightgrey),
+    ]))
+
+    elements.append(table)
+    doc.build(elements)
+
+    return response
+
+@login_required(login_url='login')
+def download_excel_report(request):
+    from django.http import HttpResponse, HttpResponseForbidden
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("Access Denied")
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Complaint Report"
+
+    ws.append(["Ticket ID", "Status", "Priority", "Category"])
+
+    for cell in ws[1]:
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill(
+            fill_type="solid",
+            fgColor="2563EB"
+        )
+        cell.alignment = Alignment(horizontal="center")
+
+    complaints = Complaint.objects.all().order_by('-created_at')
+
+    for complaint in complaints:
+        ws.append([
+            complaint.ticket_id,
+            complaint.status,
+            complaint.priority,
+            complaint.category
+        ])
+
+    for column in ["A", "B", "C", "D"]:
+        ws.column_dimensions[column].width = 22
+
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions
+
+    response = HttpResponse(
+        content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+    response["Content-Disposition"] = 'attachment; filename="ResolveX_Report.xlsx"'
+    response["Cache-Control"] = "no-store"
+
+    wb.save(response)
+    return response
+
+@login_required(login_url='login')
+def agent_performance(request):
+    from django.contrib.auth import get_user_model
+    from django.http import HttpResponseForbidden
+
+    if not request.user.is_superuser:
+        return HttpResponseForbidden("Access Denied")
+
+    agents = get_user_model().objects.filter(
+        groups__name='Support Agents',
+        is_active=True
+    ).order_by('username')
+
+    performance = []
+
+    for agent in agents:
+        tickets = Complaint.objects.filter(assigned_to=agent)
+
+        total = tickets.count()
+        opened = tickets.filter(status='Open').count()
+        in_progress = tickets.filter(status='In Progress').count()
+        resolved = tickets.filter(status='Resolved').count()
+        closed = tickets.filter(status='Closed').count()
+
+        rate = round((resolved + closed) / total * 100, 2) if total else 0
+
+        performance.append({
+            'agent': agent.username,
+            'total': total,
+            'opened': opened,
+            'in_progress': in_progress,
+            'resolved': resolved,
+            'closed': closed,
+            'rate': rate,
+        })
+
+    return render(request, 'tickets/agent_performance.html', {
+        'performance': performance
+    })

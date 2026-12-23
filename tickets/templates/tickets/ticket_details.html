@@ -530,6 +530,17 @@ h2{
         💬 Chat with Support
     </a>
 </div>
+{% if complaint.status == 'Closed' and complaint.customer == request.user %}
+<div style="margin-top:20px; text-align:center;">
+    <form method="POST" action="{% url 'reopen_complaint' complaint.pk %}">
+        {% csrf_token %}
+        <button type="submit"
+            style="background:#2563eb; color:white; padding:12px 20px; border:none; border-radius:8px; cursor:pointer;">
+            Reopen Complaint
+        </button>
+    </form>
+</div>
+{% endif %}
 {% if can_request_refund %}
 <div style="margin-top:25px; padding:20px;
             background:#f8fafc; border-radius:12px;">

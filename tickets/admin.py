@@ -46,10 +46,28 @@ class ComplaintAdmin(admin.ModelAdmin):
         'category',
         'priority_badge',
         'status_badge',
+        'sla_deadline',
+        'sla_status',
         'assigned_to',
         'created_at',
         'attachment_link',
     )
+   @admin.display(description="SLA Status")
+   def sla_status(self, obj):
+        if obj.status in ['Resolved', 'Closed']:
+            return "Not active"
+
+        if obj.is_overdue:
+            colour = "#dc2626"
+            label = "Overdue"
+        else:
+            colour = "#16a34a"
+            label = "Within SLA"
+
+        return format_html(
+            '<span style="color:{};font-weight:bold;">{}</span>',
+            colour, label
+        )
    @admin.display(description="Attachment")
    def attachment_link(self, obj):
         from django.urls import reverse

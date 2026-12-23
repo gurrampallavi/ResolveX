@@ -111,6 +111,38 @@ class Complaint(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    reopened_at = models.DateTimeField(null=True, blank=True, editable=False)
+    @property
+    def sla_deadline(self):
+        from datetime import timedelta
+
+        hours = {
+            'Low': 72,
+            'Medium': 48,
+            'High': 24,
+            'Urgent': 6
+        }
+
+        start_time = self.reopened_at or self.created_at
+
+        if not start_time:
+            return None
+
+        return start_time + timedelta(
+            hours=hours.get(self.priority, 48)
+        )
+
+    @property
+    def is_overdue(self):
+        from django.utils import timezone
+
+        if self.status in ['Resolved', 'Closed']:
+            return False
+
+        return bool(
+            self.sla_deadline and
+            timezone.now() > self.sla_deadline
+        )
 
     @property
     def ticket_id(self):

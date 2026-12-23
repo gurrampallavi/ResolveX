@@ -120,6 +120,17 @@
     <a href="{% url 'admin:index' %}" class="back">
         Back to Admin
     </a>
+    {% if request.user.is_superuser %}
+    <a href="{% url 'download_pdf_report' %}" class="back">
+        Download PDF Report
+    </a>
+    <a href="{% url 'download_excel_report' %}" class="back">
+    Download Excel Report
+</a>
+    <a href="{% url 'agent_performance' %}" class="back">
+    Agent Performance
+</a>
+    {% endif %}
 </header>
 
 <div class="container">

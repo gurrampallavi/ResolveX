@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Performance | ResolveX</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .back {
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+
+        .container {
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .banner h1 {
+            margin: 0 0 10px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 16px;
+        }
+
+        td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        .agent {
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .open {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .progress {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .resolved {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .closed {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .rate {
+            background: #dcfce7;
+            color: #166534;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ResolveX | Admin</h2>
+    <a href="{% url 'admin:index' %}" class="back">
+        Back to Admin
+    </a>
+</header>
+
+<div class="container">
+
+    <div class="banner">
+        <h1>Agent Performance Dashboard</h1>
+        <p>Monitor support agent workload and ticket resolution performance.</p>
+    </div>
+
+    <div class="table-box">
+
+        <h2>Support Agent Overview</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Agent Name</th>
+                    <th>Total Assigned</th>
+                    <th>Open</th>
+                    <th>In Progress</th>
+                    <th>Resolved</th>
+                    <th>Closed</th>
+                    <th>Resolution Rate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in performance %}
+                <tr>
+                    <td class="agent">{{ item.agent }}</td>
+                    <td>{{ item.total }}</td>
+                    <td class="open">{{ item.opened }}</td>
+                    <td class="progress">{{ item.in_progress }}</td>
+                    <td class="resolved">{{ item.resolved }}</td>
+                    <td class="closed">{{ item.closed }}</td>
+                    <td>
+                        <span class="rate">
+                            {{ item.rate }}%
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No support agents found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    ResolveX | Agent Performance Management
+</footer>
+
+</body>
+</html>

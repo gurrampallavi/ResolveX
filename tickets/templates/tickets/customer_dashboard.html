@@ -430,6 +430,21 @@ footer{
                                 <span class="status {{ complaint.status|slugify }}">
                                     {{ complaint.status }}
                                 </span>
+                                {% if complaint.status == 'Open' or complaint.status == 'In Progress' %}
+    <div style="font-size:12px; margin-top:6px;">
+        SLA: {{ complaint.sla_deadline|date:"d M Y, h:i A" }}
+    </div>
+
+    {% if complaint.is_overdue %}
+        <div style="color:#dc2626; font-weight:bold;">
+            ⚠ Overdue
+        </div>
+    {% else %}
+        <div style="color:#16a34a; font-weight:bold;">
+            Within SLA
+        </div>
+    {% endif %}
+{% endif %}
                             </td>
 
                             <td>{{ complaint.created_at|date:"d M Y" }}</td>

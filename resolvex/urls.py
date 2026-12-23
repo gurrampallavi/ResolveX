@@ -26,7 +26,10 @@ urlpatterns = [
     path('ticket-chat/<int:pk>/', views.ticket_chat, name='ticket_chat'),
     path('admin-analytics/', views.admin_analytics, name='admin_analytics'),
     path('notifications/', views.notifications, name='notifications'),
-    
+    path('reopen-complaint/<int:pk>/', views.reopen_complaint, name='reopen_complaint'),
+    path('download-pdf-report/', views.download_pdf_report, name='download_pdf_report'),
+    path('download-excel-report/', views.download_excel_report, name='download_excel_report'),
+    path('agent-performance/', views.agent_performance, name='agent_performance'),
 
     path('password-reset/',
          auth_views.PasswordResetView.as_view(
