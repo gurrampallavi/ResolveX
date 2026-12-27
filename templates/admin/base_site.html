@@ -273,5 +273,69 @@ textarea:focus{
 }
 
 </style>
+<style>
+body.login .admin-password-wrap {
+    position: relative;
+    width: 100%;
+}
+
+body.login #id_password {
+    padding-right: 44px !important;
+}
+
+body.login .admin-password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--body-fg);
+    cursor: pointer;
+    padding: 5px;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const password = document.querySelector(
+        "body.login #login-form #id_password"
+    );
+
+    if (!password) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "admin-password-wrap";
+
+    password.before(wrapper);
+    wrapper.appendChild(password);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "admin-password-toggle";
+    button.setAttribute("aria-label", "Show password");
+
+    button.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             aria-hidden="true">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path id="adminEyeSlash" d="M3 3l18 18" style="display:none"/>
+        </svg>`;
+
+    wrapper.appendChild(button);
+
+    button.addEventListener("click", function () {
+        const show = password.type === "password";
+        password.type = show ? "text" : "password";
+        button.setAttribute("aria-label",
+            show ? "Hide password" : "Show password");
+        button.querySelector("#adminEyeSlash").style.display =
+            show ? "block" : "none";
+    });
+});
+</script>
 
 {% endblock %}
