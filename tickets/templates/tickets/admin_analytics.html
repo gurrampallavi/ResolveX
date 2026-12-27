@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Analytics | ResolveX</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'tickets/theme.css' %}">
 
     <style>
         * {
@@ -110,6 +112,14 @@
             color: #64748b;
             padding: 25px;
         }
+        body.dark-mode .chart {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode .bar-track {
+    background: #334155;
+}
     </style>
 </head>
 
@@ -131,6 +141,14 @@
     Agent Performance
 </a>
     {% endif %}
+    <button type="button"
+    id="themeToggle"
+    class="theme-toggle"
+    onclick="toggleTheme()"
+    aria-label="Change theme"
+    style="color:white;">
+    🌙
+</button>
 </header>
 
 <div class="container">
@@ -145,10 +163,10 @@
 
     <div class="grid">
 
-        <div class="card">
-            <h4>Total Complaints</h4>
-            <h2>{{ total }}</h2>
-        </div>
+        <div class="card" style="border-color:#3b82f6;">
+    <h4>Total Complaints</h4>
+    <h2 style="color:#3b82f6;">{{ total }}</h2>
+</div>
 
         <div class="card" style="border-color:#f59e0b;">
             <h4>Open</h4>
@@ -171,10 +189,10 @@
             </h2>
         </div>
 
-        <div class="card" style="border-color:#64748b;">
-            <h4>Closed</h4>
-            <h2>{{ closed }}</h2>
-        </div>
+       <div class="card" style="border-color:#a855f7;">
+    <h4>Closed</h4>
+    <h2 style="color:#a855f7;">{{ closed }}</h2>
+</div>
 
     </div>
 
@@ -193,20 +211,20 @@
             </h2>
         </div>
 
-        <div class="card">
-            <h4>Total Feedback</h4>
-            <h2>{{ total_feedback }}</h2>
-        </div>
+        <div class="card" style="border-color:#3b82f6;">
+    <h4>Total Feedback</h4>
+    <h2 style="color:#3b82f6;">{{ total_feedback }}</h2>
+</div>
 
-        <div class="card" style="border-color:#9333ea;">
-            <h4>Refund Requests</h4>
-            <h2>{{ refund_count }}</h2>
-        </div>
+<div class="card" style="border-color:#a855f7;">
+    <h4>Refund Requests</h4>
+    <h2 style="color:#a855f7;">{{ refund_count }}</h2>
+</div>
 
-        <div class="card" style="border-color:#0891b2;">
-            <h4>Replacement Requests</h4>
-            <h2>{{ replacement_count }}</h2>
-        </div>
+<div class="card" style="border-color:#14b8a6;">
+    <h4>Replacement Requests</h4>
+    <h2 style="color:#14b8a6;">{{ replacement_count }}</h2>
+</div>
 
     </div>
 
@@ -238,6 +256,7 @@
 <footer>
     &copy; {% now "Y" %} ResolveX | Customer Support System
 </footer>
+<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

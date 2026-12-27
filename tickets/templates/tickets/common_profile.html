@@ -1,0 +1,30 @@
+<div class="profile">
+
+    <button type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        onclick="toggleTheme()"
+        aria-label="Change theme">
+        🌙
+    </button>
+
+    {% if user.is_authenticated %}
+    <div class="account-profile">
+
+        <button type="button"
+            class="avatar"
+            aria-label="Account details"
+            onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden">
+            {{ user.username|first|upper }}
+        </button>
+
+        <div class="account-popup" hidden>
+            <strong>ResolveX Account</strong>
+            <p>{{ user.username }}</p>
+            <small>{{ user.email }}</small>
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>

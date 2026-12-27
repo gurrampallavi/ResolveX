@@ -82,11 +82,63 @@
             font-size: 14px;
         }
     </style>
+    {% load static %}
+<script src="{% static 'tickets/theme.js' %}" defer></script>
+
+<style>
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#themeToggle {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    display: inline-flex;
+    align-items: center;
+}
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .card {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode h1 {
+    color: #f1f5f9;
+}
+
+body.dark-mode p,
+body.dark-mode footer {
+    color: #cbd5e1;
+}
+
+body.dark-mode .error-code {
+    color: #fca5a5;
+}
+
+body.dark-mode .card svg {
+    stroke: #fca5a5;
+}
+</style>
 </head>
 
 <body>
 
-<nav>ResolveX</nav>
+<nav>
+    <span>ResolveX</span>
+    <button id="themeToggle" type="button"
+        onclick="toggleTheme()" aria-label="Change theme">
+    </button>
+</nav>
 
 <div class="container">
     <div class="card">

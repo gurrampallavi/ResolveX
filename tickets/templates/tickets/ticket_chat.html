@@ -130,12 +130,87 @@
             color: #b91c1c;
             padding: 12px;
         }
+        .theme-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 8px;
+    vertical-align: middle;
+    padding: 0;
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .container,
+body.dark-mode .chat-card,
+body.dark-mode .chat-body {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode .message {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .message.own {
+    background: #2563eb;
+    color: white;
+}
+.container a.back,
+.container a.refresh {
+    color: #2563eb !important;
+}
+
+body.dark-mode .container a.back,
+body.dark-mode .container a.refresh {
+    color: #ffffff !important;
+}
+body.dark-mode .chat-form textarea {
+    background: #1e293b !important;
+    color: #ffffff !important;
+    border: 1px solid #64748b;
+}
+
+body.dark-mode .chat-form textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1;
+}
+body:not(.dark-mode) .chat-form textarea {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1px solid #94a3b8;
+}
+
+body:not(.dark-mode) .chat-form textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1;
+}
     </style>
 </head>
 
 <body>
 
-<header>ResolveX | Support Chat</header>
+<header>
+    ResolveX | Support Chat
+    <button type="button"
+        id="themeToggle"
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Change theme">
+        🌙
+    </button>
+</header>
 
 <div class="container">
 
@@ -231,6 +306,8 @@
     const chatBody = document.getElementById('chatBody');
     chatBody.scrollTop = chatBody.scrollHeight;
 </script>
+{% load static %}
+<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

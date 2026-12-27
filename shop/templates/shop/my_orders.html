@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +24,7 @@ footer{text-align:center;padding:25px;color:#64748b}
     text-align:center;
     padding:12px;
     border-radius:8px;
+    font-weight: 700;
 }
 .completed{
     background:#dcfce7;
@@ -32,11 +34,132 @@ footer{text-align:center;padding:25px;color:#64748b}
     background:#e2e8f0;
     color:#64748b;
 }
+header .btn {
+    margin-left: auto;
+}
+
+header .theme-toggle {
+    margin-left: 10px;
+}
+@media (max-width: 767px) {
+
+    .order-tracking {
+        flex-direction: column;
+        gap: 4px !important;
+    }
+
+    .order-tracking > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: none !important;
+        width: 100%;
+        background: transparent !important;
+        padding: 6px 0 !important;
+        text-align: left;
+    }
+
+    .stage-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        border: 1px solid currentColor;
+        flex-shrink: 0;
+    }
+
+    .order-tracking .completed {
+        color: #15803d !important;
+    }
+
+    .order-tracking .pending {
+        color: #64748b !important;
+    }
+
+    body.dark-mode .order-tracking .completed {
+        color: #86efac !important;
+    }
+
+    body.dark-mode .order-tracking .pending {
+        color: #94a3b8 !important;
+    }
+
+    body.dark-mode .order-top .status {
+        background: #334155 !important;
+        color: #ffffff !important;
+    }
+}
+header > #themeToggle {
+    margin-left: auto;
+    color: #ffffff !important;
+    flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+    header {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 12px;
+    }
+
+    header .logo {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    header .btn {
+        font-size: 12px;
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+}
+header {
+    justify-content: flex-start;
+}
+
+header > #themeToggle {
+    margin-left: auto !important;
+}
+
+header > .btn {
+    margin-left: 0 !important;
+}
+body.dark-mode header > .btn {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+header > #themeToggle,
+header > #themeToggle:hover {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+header > #themeToggle:focus:not(:focus-visible) {
+    outline: none;
+}
+body.dark-mode .order-top .status {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
 </style>
+<link rel="stylesheet" href="{% static 'tickets/theme.css' %}">
+<script src="{% static 'tickets/theme.js' %}" defer></script>
 </head>
 <body>
 <header>
 <a class="logo" href="{% url 'shop_home' %}">Shopora</a>
+
+<button type="button" class="theme-toggle"
+    id="themeToggle"
+    onclick="toggleTheme()"
+    title="Dark Mode"
+    aria-label="Dark Mode">
+    🌙
+</button>
 <a class="btn" href="{% url 'shop_home' %}">Continue Shopping</a>
 </header>
 <main>
@@ -53,17 +176,24 @@ footer{text-align:center;padding:25px;color:#64748b}
 <p class="price">Total: ₹{{ order.total_price|floatformat:2 }}</p>
 <p class="muted">Ordered on: {{ order.ordered_at|date:"d M Y, h:i A" }}</p>
 <h3>Track Your Order</h3>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;">
-{% for stage in stages %}
-<div class="{% if forloop.counter <= order.progress %}completed{% else %}pending{% endif %}">
-    {% if forloop.counter <= order.progress %}
-    ✓
-    {% else %}
-    ○
-    {% endif %}
-    {{ stage }}
-</div>
-{% endfor %}
+<div class="order-tracking"
+     style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;">
+
+    {% for stage in stages %}
+    <div class="{% if forloop.counter <= order.progress %}completed{% else %}pending{% endif %}">
+
+        <span class="stage-icon">
+            {% if forloop.counter <= order.progress %}
+                ✓
+            {% else %}
+                ○
+            {% endif %}
+        </span>
+
+        {{ stage }}
+    </div>
+    {% endfor %}
+
 </div>
 <a class="btn" href="{% url 'submit_complaint' %}?order_id={{ order.id }}">Customer Support</a>
 </article>

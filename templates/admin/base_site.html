@@ -72,6 +72,15 @@ body{
 #header #logout-form button:hover {
     background: #0369a1;
 }
+#header .theme-toggle {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#header .theme-toggle:focus:not(:focus-visible) {
+    outline: none !important;
+}
 
 #site-name a{
     color:white;
@@ -133,6 +142,134 @@ input:focus,
 select:focus,
 textarea:focus{
     outline:2px solid #818cf8;
+}
+@media (max-width: 767px) {
+    #header:has(#user-tools) {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    #branding {
+        box-sizing: border-box;
+        padding-right: 110px;
+    }
+
+    #site-name {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    #site-name small {
+        font-size: 12px;
+    }
+
+    #header #user-tools {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        font-size: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    #user-tools strong {
+        width: 100%;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    #user-tools strong::before {
+        content: "Welcome, ";
+    }
+
+    #user-tools a {
+        font-size: 12px;
+    }
+
+    #user-tools a[href*="admin-analytics"] {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        margin: 0 !important;
+    }
+
+    #header #logout-form {
+        position: absolute;
+        top: 16px;
+        right: 12px;
+    }
+
+    #header #logout-form button {
+        font-size: 11px;
+    }
+
+    #header #user-tools .theme-toggle {
+        position: absolute;
+        top: 16px;
+        right: 85px;
+    }
+}
+@media (max-width: 767px) {
+    #branding {
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    #header #user-tools {
+        align-items: center;
+        gap: 8px;
+    }
+
+    #header #user-tools a:not([href*="admin-analytics"]) {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    #header #user-tools .theme-toggle {
+        position: static;
+        order: 1;
+        margin: 0;
+    }
+
+    #header #logout-form {
+        position: static;
+        order: 2;
+        margin: 0;
+    }
+
+    #header #logout-form button {
+        font-size: 10px;
+        padding: 6px 8px !important;
+    }
+}
+@media (min-width: 768px) {
+    #user-tools {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    #user-tools .theme-toggle {
+        order: 1;
+    }
+
+    #user-tools #logout-form {
+        order: 2;
+    }
+}
+@media (max-width: 767px) {
+    #user-tools {
+        width: 100%;
+    }
+
+    #user-tools .theme-toggle {
+        margin-left: auto !important;
+    }
 }
 
 </style>

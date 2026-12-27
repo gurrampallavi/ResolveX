@@ -192,6 +192,56 @@ button:hover{
     background:#0f172a;
     color:white;
 }
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .container {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode label {
+    color: #f1f5f9;
+}
+
+body.dark-mode .subtitle,
+body.dark-mode .helptext {
+    color: #cbd5e1;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode .back {
+    color: #93c5fd;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+}
+
+.theme-toggle:hover {
+    background: transparent;
+}
+body.dark-mode .linked-order {
+    background: #334155 !important;
+    color: #f1f5f9;
+}
 
     </style>
 </head>
@@ -202,8 +252,17 @@ button:hover{
         <a class="logo" href="{% url 'home' %}">
             Resolve<span style="color:#818cf8;">X</span>
         </a>
+<div style="display:flex; align-items:center; gap:10px;">
+    <span>Welcome, {{ user.username }}</span>
 
-        <span>Welcome, {{ user.username }}</span>
+    <button type="button" class="theme-toggle"
+        id="themeToggle"
+        onclick="toggleTheme()"
+        title="Dark Mode"
+        aria-label="Dark Mode">
+        🌙
+    </button>
+</div>
     </div>
 
     <div class="container">
@@ -214,7 +273,7 @@ button:hover{
             Describe your issue. Our support team is here to help.
         </p>
         {% if order %}
-<div style="background:#eff6ff; padding:15px; border-radius:10px; margin-bottom:20px;">
+<div class="linked-order" style="background:#eff6ff; padding:15px; border-radius:10px; margin-bottom:20px;">
     <h3>Order Details</h3>
     <p>Order ID: #{{ order.id }}</p>
     <p>Product: {{ order.product.name }}</p>
@@ -237,6 +296,7 @@ button:hover{
         </a>
 
     </div>
+{% load static %}<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

@@ -167,12 +167,70 @@ a:hover {
     border-top: 1px solid #e2e8f0;
     padding-top: 15px;
 }
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+body.dark-mode .container {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode h2,
+body.dark-mode label,
+body.dark-mode .subtitle {
+    color: #e2e8f0;
+}
+
+body.dark-mode input {
+    background: #0f172a;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode a {
+    color: #60a5fa;
+}
+
+body.dark-mode .links {
+    border-color: #334155;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+}
+
+.theme-toggle:hover {
+    background: transparent;
+}
+body.dark-mode {
+    --eye-color: #ffffff;
+}
     </style>
 </head>
 
 <body>
 
-    <nav>Resolve<span style="color:#818cf8;">X</span></nav>
+    <nav>
+    Resolve<span style="color:#818cf8;">X</span>
+
+    <button type="button" class="theme-toggle"
+    id="themeToggle"
+    onclick="toggleTheme()"
+    title="Dark Mode"
+    aria-label="Dark Mode"
+    style="float:right;">
+    🌙
+</button>
+</nav>
 
     <div class="container">
 
@@ -248,7 +306,7 @@ if (password) {
         width: auto;
         padding: 0;
         margin: 0;
-        color: #0f766e;
+        color: var(--eye-color, #475569);
         cursor: pointer;
         display: flex;
     `;
@@ -265,6 +323,7 @@ if (password) {
     };
 }
 </script>
+{% load static %}<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

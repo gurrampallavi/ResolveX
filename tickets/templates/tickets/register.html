@@ -167,12 +167,68 @@ a:hover {
     border-top: 1px solid #e2e8f0;
     padding-top: 15px;
 }
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .container {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode h1,
+body.dark-mode label,
+body.dark-mode .subtitle,
+body.dark-mode .helptext,
+body.dark-mode li {
+    color: #e2e8f0;
+}
+
+body.dark-mode input {
+    background: #0f172a;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode a {
+    color: #60a5fa;
+}
+
+body.dark-mode .back {
+    border-color: #334155;
+}
+
+.theme-toggle,
+.theme-toggle:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+}
+body.dark-mode {
+    --eye-color: #ffffff;
+}
     </style>
 </head>
 
 <body>
 
-    <nav>Resolve<span style="color:#818cf8;">X</span></nav>
+    <nav>
+    Resolve<span style="color:#818cf8;">X</span>
+
+    <button type="button" class="theme-toggle"
+        id="themeToggle"
+        onclick="toggleTheme()"
+        title="Dark Mode"
+        aria-label="Dark Mode"
+        style="float:right;">
+        🌙
+    </button>
+</nav>
 
     <div class="container">
 
@@ -195,6 +251,60 @@ a:hover {
         </p>
 
     </div>
+{% load static %}<script src="{% static 'tickets/theme.js' %}"></script>
+<script>
+document.querySelectorAll('form input[type="password"]').forEach(password => {
+    const wrapper = document.createElement("span");
+    wrapper.style.cssText = "position:relative; display:block;";
+
+    password.parentNode.insertBefore(wrapper, password);
+    wrapper.appendChild(password);
+
+    password.style.paddingRight = "45px";
+    password.style.boxSizing = "border-box";
+
+    const eye = document.createElement("button");
+    eye.type = "button";
+    eye.setAttribute("aria-label", "Show password");
+
+    eye.style.cssText = `
+        position:absolute;
+        right:10px;
+        top:50%;
+        transform:translateY(-50%);
+        background:transparent !important;
+        border:none;
+        box-shadow:none;
+        width:auto;
+        padding:5px;
+        margin:0;
+        cursor:pointer;
+        color:var(--eye-color, #475569);
+    `;
+
+    function icon(visible) {
+        return `<svg width="22" height="22" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+            ${visible ? '<path d="M3 3l18 18"/>' : ''}
+        </svg>`;
+    }
+
+    eye.innerHTML = icon(false);
+    wrapper.appendChild(eye);
+
+    eye.onclick = function () {
+        const show = password.type === "password";
+        password.type = show ? "text" : "password";
+        eye.innerHTML = icon(show);
+        eye.setAttribute("aria-label",
+            show ? "Hide password" : "Show password");
+    };
+});
+</script>
 
 </body>
 </html>

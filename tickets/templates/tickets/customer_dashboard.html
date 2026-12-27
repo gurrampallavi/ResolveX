@@ -142,6 +142,31 @@ body{
 .card:nth-child(3){border-left:4px solid #0284c7;color:#0284c7}
 .card:nth-child(4){border-left:4px solid #16a34a;color:#16a34a}
 .card:nth-child(5){border-left:4px solid #64748b;color:#475569}
+body.dark-mode .stats .card:nth-child(1) {
+    border-left-color: #818cf8;
+    color: #818cf8;
+}
+
+body.dark-mode .stats .card:nth-child(2) {
+    border-left-color: #f59e0b;
+    color: #f59e0b;
+}
+
+body.dark-mode .stats .card:nth-child(3) {
+    border-left-color: #38bdf8;
+    color: #38bdf8;
+}
+
+body.dark-mode .stats .card:nth-child(4) {
+    border-left-color: #22c55e;
+    color: #22c55e;
+}
+
+body.dark-mode .stats .card:nth-child(5) {
+    border-left-color: #94a3b8;
+    color: #94a3b8;
+}
+
 
 .btn{
     display:inline-block;
@@ -196,7 +221,13 @@ td{
     font-size:14px;
 }
 
-tr:hover td{background:#f8fafc}
+tr:hover td {
+    background: #f8fafc;
+}
+
+body.dark-mode tr:hover td {
+    background: #334155 !important;
+}
 
 .ticket-link{
     color:#4f46e5;
@@ -279,7 +310,200 @@ footer{
         margin-top:10px;
     }
 }
+/* Dark Mode */
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+body.dark-mode .sidebar {
+    background: #020617;
+}
+
+body.dark-mode table {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+}
+
+.theme-toggle:hover {
+    background: transparent;
+}
+body.dark-mode .topbar,
+body.dark-mode .card,
+body.dark-mode .table-box {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+body.dark-mode .card h3,
+body.dark-mode .profile,
+body.dark-mode .profile small,
+body.dark-mode footer {
+    color: #cbd5e1;
+}
+
+body.dark-mode th {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode tbody tr:hover {
+    background: #334155;
+}
+
+body.dark-mode td a {
+    color: #60a5fa;
+}
+@media (max-width: 768px) {
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar .profile {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .topbar .profile .theme-toggle {
+        order: 3;
+        margin-left: 0;
+    }
+}
+.topbar .profile {
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.topbar .profile #themeToggle {
+    order: -1 !important;
+}
+.account-profile {
+    position: relative;
+}
+
+.account-profile .avatar {
+    border: none;
+    cursor: pointer;
+}
+
+.account-popup {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 240px;
+    max-width: 70vw;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    overflow-wrap: anywhere;
+}
+
+.account-popup p {
+    margin: 8px 0;
+    font-weight: 600;
+}
+
+.account-popup small {
+    color: #64748b;
+}
+
+body.dark-mode .account-popup {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .account-popup small {
+    color: #cbd5e1;
+}
+@media (max-width: 767px) {
+    #complaints .table-scroll {
+        overflow-x: visible;
+    }
+
+    #complaints table,
+    #complaints tbody {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+    }
+
+    #complaints thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    #complaints tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 1px solid #64748b;
+        border-radius: 12px;
+    }
+
+    #complaints tbody td {
+        display: block;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 4px 0;
+        border: none;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #complaints td:nth-child(1),
+    #complaints td:nth-child(2),
+    #complaints td[colspan] {
+        grid-column: 1 / -1;
+    }
+
+    #complaints td::before {
+        display: block;
+        font-size: 11px;
+        opacity: 0.75;
+        margin-bottom: 4px;
+    }
+
+    #complaints td:nth-child(3)::before {content: "Category";}
+    #complaints td:nth-child(4)::before {content: "Priority";}
+    #complaints td:nth-child(5)::before {content: "Status";}
+    #complaints td:nth-child(6)::before {content: "Created Date";}
+    #complaints td[colspan]::before {content: none;}
+}
+
 </style>
+{% load static %}
+<link rel="stylesheet" href="{% static 'tickets/theme.css' %}">
 </head>
 
 <body>
@@ -337,17 +561,11 @@ footer{
 <main class="main">
 
     <header class="topbar">
-        <h3>Customer Dashboard</h3>
+      <h3 style="font-size:24px; font-weight:700;">
+    Customer Dashboard
+</h3>
 
-        <div class="profile">
-            <div class="avatar">
-                {{ user.username|first|upper }}
-            </div>
-            <div>
-                <strong>{{ user.username }}</strong><br>
-                <small>Customer</small>
-            </div>
-        </div>
+       {% include 'tickets/common_profile.html' %}
     </header>
 
     <div class="container">
@@ -359,10 +577,10 @@ footer{
 
         <div class="stats">
 
-            <div class="card">
-                <h3>Total Complaints</h3>
-                <p>{{ total }}</p>
-            </div>
+           <div class="card" style="border-left:4px solid #3b82f6;">
+    <h3>Total Complaints</h3>
+    <p style="color:#3b82f6;">{{ total }}</p>
+</div>
 
             <div class="card">
                 <h3>Open</h3>
@@ -379,10 +597,10 @@ footer{
                 <p>{{ resolved }}</p>
             </div>
 
-            <div class="card">
-                <h3>Closed</h3>
-                <p>{{ closed }}</p>
-            </div>
+           <div class="card" style="border-left:4px solid #a855f7;">
+    <h3>Closed</h3>
+    <p style="color:#a855f7;">{{ closed }}</p>
+</div>
 
         </div>
 
@@ -480,6 +698,7 @@ window.addEventListener("pageshow", function(event) {
     }
 });
 </script>
+{% load static %}<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

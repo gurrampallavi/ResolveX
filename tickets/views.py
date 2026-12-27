@@ -558,16 +558,17 @@ def download_pdf_report(request):
     complaints = list(
         Complaint.objects.all().order_by('-created_at')
     )
-
     doc = SimpleDocTemplate(
         response,
         pagesize=A4,
-        title="ResolveX Complaint Report"
+        title="ResolveX Complaint Report",
+        topMargin=36,
+        bottomMargin=36,
+        leftMargin=36,
+        rightMargin=36
     )
-
     styles = getSampleStyleSheet()
     styles['Title'].textColor = colors.HexColor('#2563eb')
-
     elements = [
         Paragraph("ResolveX Complaint Report", styles['Title']),
         Spacer(1, 12),

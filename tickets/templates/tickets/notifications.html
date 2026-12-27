@@ -56,14 +56,56 @@
             border-radius: 8px;
             color: #64748b;
         }
-    </style>
+        .theme-toggle {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .notification,
+body.dark-mode .empty {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode .date {
+    color: #cbd5e1;
+}
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.theme-toggle {
+    padding: 0;
+    transform: translateY(3px);
+}
+</style>
 </head>
 
 <body>
-
-<div class="header">
-    <h2>🔔 Notifications</h2>
-    <p>Stay updated with your support tickets</p>
+<div class="header" style="position:relative;">
+    <h2 style="display:flex; align-items:center; justify-content:center; gap:5px;">
+    🔔 Notifications
+    <button type="button" id="themeToggle"
+        class="theme-toggle"
+        onclick="toggleTheme()"
+        aria-label="Change theme"
+        style="position:static;">
+        🌙
+    </button>
+</h2>
+<p>Stay updated with your support tickets</p>
 </div>
 
 <div class="container">
@@ -94,6 +136,8 @@
     </a>
 
 </div>
+{% load static %}
+<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

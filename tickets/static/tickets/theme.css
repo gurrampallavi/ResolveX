@@ -1,0 +1,97 @@
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+body.dark-mode .card,
+body.dark-mode .order-card,
+body.dark-mode .linked-order {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+}
+
+.theme-toggle:hover {
+    background: transparent;
+}
+/* Common Bold Styling */
+h1, h2, h3, h4, h5, h6,
+button, .btn, th,
+label, .status, .badge,
+.completed, .pending {
+    font-weight: 700;
+}
+
+/* Dark Mode Tracking Colors */
+body.dark-mode .completed {
+    background: #14532d;
+    color: #86efac;
+}
+
+body.dark-mode .pending {
+    background: #334155;
+    color: #cbd5e1;
+}
+.account-profile {
+    position: relative;
+}
+
+.account-profile .avatar {
+    border: none;
+    cursor: pointer;
+}
+
+.account-popup {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 240px;
+    max-width: 70vw;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    overflow-wrap: anywhere;
+}
+
+.account-popup p {
+    margin: 8px 0;
+    font-weight: 600;
+}
+
+.account-popup small {
+    color: #64748b;
+}
+
+body.dark-mode .account-popup {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .account-popup small {
+    color: #cbd5e1;
+}
+   
+body.dark-mode tr:hover td {
+    background: #334155;
+}

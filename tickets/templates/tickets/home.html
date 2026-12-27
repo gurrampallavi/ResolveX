@@ -308,6 +308,93 @@ footer h2 {
         padding: 30px 20px;
     }
 }
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+    color-scheme: dark;
+}
+
+body.dark-mode nav {
+    background: #020617;
+}
+
+body.dark-mode .preview,
+body.dark-mode .card,
+body.dark-mode .ticket-row {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode p {
+    color: #cbd5e1;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+    color: #ffffff;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: transparent;
+}
+body.dark-mode .hero {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .hero h1 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .hero p {
+    color: #cbd5e1;
+}
+@media (max-width: 767px) {
+    .menu {
+        width: 100%;
+    }
+
+    .menu > .username + .theme-toggle {
+        margin-left: auto;
+    }
+}
+body.dark-mode .hero .btn-outline {
+    background: transparent !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #94a3b8 !important;
+}
+body.dark-mode .hero .tag {
+    background: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+@media (max-width: 767px) {
+    nav:has(.menu > a.btn + #themeToggle) {
+        position: relative;
+    }
+
+    .menu > a.btn + #themeToggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        margin: 0;
+    }
+}
 </style>
 </head>
 
@@ -337,10 +424,7 @@ footer h2 {
                 Welcome, {{ user.username }}
             </span>
 
-            <form method="POST" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button class="btn" type="submit">Logout</button>
-            </form>
+            
 
         {% else %}
 
@@ -348,6 +432,19 @@ footer h2 {
             <a href="{% url 'register' %}" class="btn">Register</a>
 
         {% endif %}
+        <button type="button" class="theme-toggle"
+    id="themeToggle"
+    onclick="toggleTheme()"
+    title="Dark Mode"
+    aria-label="Dark Mode">
+    🌙
+</button>
+{% if user.is_authenticated %}
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button class="btn" type="submit">Logout</button>
+</form>
+{% endif %}
     </div>
 </nav>
 
@@ -484,6 +581,7 @@ footer h2 {
     <p>Customer Complaint & Ticket Management System</p>
     <p>&copy; {% now "Y" %} ResolveX. All Rights Reserved.</p>
 </footer>
-
+{% load static %}
+<script src="{% static 'tickets/theme.js' %}" defer></script>
 </body>
 </html>

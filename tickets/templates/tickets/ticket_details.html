@@ -333,29 +333,172 @@ h2{
         margin:20px 15px;
     }
 }
+.theme-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 8px;
+    vertical-align: middle;
+    padding: 0;
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .card {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+body.dark-mode .description,
+body.dark-mode .feedback-box,
+body.dark-mode .timeline-box {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .timeline-box p {
+    color: #cbd5e1 !important;
+}
+body.dark-mode .notice {
+    background: #064e3b !important;
+    color: #a7f3d0 !important;
+    border-color: #047857;
+}
+
+body.dark-mode .status.closed {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+}
+.container a.back {
+    color: #2563eb !important;
+}
+
+body.dark-mode .container a.back {
+    color: #ffffff !important;
+}
+@media (max-width: 767px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    nav > div {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    nav .theme-toggle {
+        order: 1;
+        margin: 0 0 0 auto;
+        flex-shrink: 0;
+    }
+
+    nav > div > form {
+        order: 2;
+        margin: 0;
+    }
+
+    nav .logout {
+        margin: 0;
+        padding: 8px 12px;
+    }
+}
     </style>
+    <style>
+.ticket-info-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}
+
+body.dark-mode .ticket-info-panel {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #475569;
+}
+
+body.dark-mode .ticket-info-panel textarea {
+    background: #0f172a !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .ticket-info-panel textarea::placeholder {
+    color: #94a3b8;
+}
+body.dark-mode .status.open {
+    background: #78350f !important;
+    color: #fcd34d !important;
+}
+
+body.dark-mode .status.in-progress {
+    background: #1e3a8a !important;
+    color: #93c5fd !important;
+}
+
+body.dark-mode .status.resolved {
+    background: #14532d !important;
+    color: #86efac !important;
+}
+
+body.dark-mode .status.closed {
+    background: #581c87 !important;
+    color: #d8b4fe !important;
+}
+</style>
 </head>
 
 <body>
 
 <nav>
-   <a class="logo" href="{% url 'home' %}">Resolve<span>X</span></a>
+    <a class="logo" href="{% url 'home' %}">
+        Resolve<span>X</span>
+    </a>
 
     <div>
-        Welcome, {{ user.username }}
+    Welcome, {{ user.username }}
 
-        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
-            {% csrf_token %}
-            <button class="logout" type="submit">Logout</button>
-        </form>
-    </div>
+    <button type="button" id="themeToggle"
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Change theme">
+        🌙
+    </button>
+
+    <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button class="logout" type="submit">Logout</button>
+    </form>
+</div>
 </nav>
 
 <div class="container">
-
-    <a class="back" style="color:#4f46e5;" href="{% url 'customer_dashboard' %}">
-        &larr; Back to Dashboard
-    </a>
+<a class="back" href="{% url 'customer_dashboard' %}">
+    &larr; Back to Dashboard
+</a>
 
     <div class="card">
 
@@ -426,7 +569,7 @@ h2{
 
 {% endif %}
 {% if complaint.order %}
-<div style="background:#eff6ff; padding:15px; border-radius:10px; margin-bottom:20px;">
+<div class="ticket-info-panel" style="background:#eff6ff; padding:15px; border-radius:10px; margin-bottom:20px;">
     <h3>Linked Order Details</h3>
     <p>Order ID: #{{ complaint.order.id }}</p>
     <p>Product: {{ complaint.order.product.name }}</p>
@@ -542,8 +685,8 @@ h2{
 </div>
 {% endif %}
 {% if can_request_refund %}
-<div style="margin-top:25px; padding:20px;
-            background:#f8fafc; border-radius:12px;">
+<div class="ticket-info-panel" style="margin-top:25px; padding:20px;
+    background:#f8fafc; border-radius:12px;">
 
     <h3>Refund or Replacement</h3>
     <p>Request a refund or replacement for your order.</p>
@@ -563,6 +706,7 @@ h2{
         font-weight: 700;
         cursor: pointer;
     }
+    
 </style>
 
 <div class="refund-options">
@@ -585,8 +729,8 @@ h2{
 </div>
 
 {% elif refund_request %}
-<div style="margin-top:25px; padding:20px;
-            background:#eff6ff; border-radius:12px;">
+<div class="ticket-info-panel" style="margin-top:25px; padding:20px;
+    background:#eff6ff; border-radius:12px;">
 
     <h3>Refund & Replacement Status</h3>
 
@@ -602,8 +746,8 @@ h2{
 </div>
 {% endif %}
 {% if can_give_feedback %}
-<div style="margin-top:25px; padding:20px;
-            background:#f8fafc; border-radius:12px;">
+<div class="ticket-info-panel" style="margin-top:25px; padding:20px;
+    background:#f8fafc; border-radius:12px;">
 
     <h3>Rate Our Support</h3>
     <p>How was your experience with ResolveX?</p>
@@ -661,8 +805,8 @@ h2{
 </div>
 
 {% elif feedback %}
-<div style="margin-top:25px; padding:20px;
-            background:#f0fdf4; border-radius:12px;">
+<div class="feedback-box" style="margin-top:25px; padding:20px;
+    background:#f0fdf4; border-radius:12px;">
 
     <h3>Thank You for Your Feedback!</h3>
     <p>Rating: ⭐ {{ feedback.rating }}/5</p>
@@ -670,9 +814,8 @@ h2{
 
 </div>
 {% endif %}
-<div style="margin-top:25px; padding:20px;
-            background:#f8fafc; border-radius:12px;">
-
+<div class="timeline-box" style="margin-top:25px; padding:20px;
+    background:#f8fafc; border-radius:12px;">
     <h3>Ticket Activity Timeline</h3>
 
     {% for activity in complaint.activities.all %}
@@ -701,6 +844,8 @@ h2{
 <footer>
     &copy; {% now "Y" %} ResolveX | Customer Support System
 </footer>
+{% load static %}
+<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agent Performance | ResolveX</title>
+    {% load static %}
+<link rel="stylesheet" href="{% static 'tickets/theme.css' %}">
 
     <style>
         * {
@@ -129,6 +131,218 @@
             padding: 25px;
             color: #64748b;
         }
+        body.dark-mode .table-box {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode td {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+body.dark-mode tr:hover td {
+    background: #334155;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+header > .theme-toggle {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+    header {
+        padding: 14px 12px;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    header h2 {
+        font-size: 17px;
+        margin: 0;
+    }
+
+    header .back {
+        font-size: 12px;
+        padding: 8px 10px;
+        white-space: nowrap;
+    }
+}
+/* Dark mode text clarity */
+body.dark-mode .table-box td.agent {
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .rate {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+/* Mobile agent cards */
+@media (max-width: 767px) {
+
+    .table-box table,
+    .table-box tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .table-box thead {
+        display: none;
+    }
+
+    .table-box tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+        border: 1px solid #94a3b8;
+        border-radius: 12px;
+    }
+
+    .table-box td {
+        display: block;
+        padding: 4px 0;
+        text-align: left;
+        border: none !important;
+        background: transparent !important;
+        min-width: 0;
+    }
+
+    .table-box td:nth-child(7) {
+        grid-row: 1;
+        grid-column: 2 / -1;
+        text-align: right;
+    }
+
+    .table-box td::before {
+        display: block;
+        font-size: 12px;
+        font-weight: normal;
+        color: inherit;
+        margin-bottom: 5px;
+    }
+
+    .table-box td:nth-child(2)::before {
+        content: "Assigned";
+    }
+
+    .table-box td:nth-child(3)::before {
+        content: "Open";
+    }
+
+    .table-box td:nth-child(4)::before {
+        content: "In Progress";
+    }
+
+    .table-box td:nth-child(5)::before {
+        content: "Resolved";
+    }
+
+    .table-box td:nth-child(6)::before {
+        content: "Closed";
+    }
+
+    .table-box td:nth-child(7)::before {
+        content: "Resolution Rate";
+    }
+
+    .table-box td[colspan] {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 767px) {
+
+    .table-box tbody tr {
+        gap: 10px;
+        padding: 12px;
+        border-color: #64748b;
+    }
+
+    .table-box td {
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .table-box td:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #64748b !important;
+    }
+
+    .table-box td:nth-child(7) {
+        grid-row: auto;
+        grid-column: auto;
+        text-align: left;
+    }
+
+    .table-box td::before {
+        font-size: 12px;
+        font-weight: 400;
+        color: #475569 !important;
+    }
+
+    body.dark-mode .table-box td::before {
+        color: #cbd5e1 !important;
+    }
+
+    .table-box td:nth-child(2) {
+        color: #2563eb;
+    }
+
+    .table-box td:nth-child(3) {
+        color: #b45309;
+    }
+
+    .table-box td:nth-child(4) {
+        color: #0e7490;
+    }
+
+    .table-box td:nth-child(5),
+    .table-box td:nth-child(7) {
+        color: #166534;
+    }
+
+    .table-box td:nth-child(6) {
+        color: #7e22ce;
+    }
+
+    body.dark-mode .table-box td:nth-child(2) {
+        color: #60a5fa !important;
+    }
+
+    body.dark-mode .table-box td:nth-child(3) {
+        color: #fbbf24 !important;
+    }
+
+    body.dark-mode .table-box td:nth-child(4) {
+        color: #22d3ee !important;
+    }
+
+    body.dark-mode .table-box td:nth-child(5),
+    body.dark-mode .table-box td:nth-child(7) {
+        color: #4ade80 !important;
+    }
+
+    body.dark-mode .table-box td:nth-child(6) {
+        color: #c084fc !important;
+    }
+
+    .table-box td .rate {
+        background: transparent !important;
+        color: inherit !important;
+        padding: 0;
+        font-size: inherit;
+    }
+}
     </style>
 </head>
 
@@ -136,6 +350,16 @@
 
 <header>
     <h2>ResolveX | Admin</h2>
+
+    <button type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Change theme"
+            style="color:white;">
+        🌙
+    </button>
+
     <a href="{% url 'admin:index' %}" class="back">
         Back to Admin
     </a>
@@ -195,6 +419,7 @@
 <footer>
     ResolveX | Agent Performance Management
 </footer>
+<script src="{% static 'tickets/theme.js' %}"></script>
 
 </body>
 </html>

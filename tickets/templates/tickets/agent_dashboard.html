@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agent Dashboard | ResolveX</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'tickets/theme.css' %}">
 
 <style>
 *{box-sizing:border-box}
@@ -194,6 +196,9 @@ td{
 }
 
 tr:hover td{background:#f8fafc}
+body.dark-mode tr:hover td {
+    background: #334155;
+}
 
 .ticket-id{
     color:#4f46e5;
@@ -320,6 +325,169 @@ footer{
         margin-top:10px;
     }
 }
+body.dark-mode {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .sidebar {
+    background: #020617;
+}
+
+body.dark-mode .topbar,
+body.dark-mode .card,
+body.dark-mode .table-box,
+body.dark-mode table {
+    background: #1e293b;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+body.dark-mode th {
+    background: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode td,
+body.dark-mode .card h3,
+body.dark-mode .profile {
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+.theme-toggle,
+.theme-toggle:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 5px;
+    font-size: 22px;
+    cursor: pointer;
+    width: auto;
+}
+body.dark-mode textarea,
+body.dark-mode input,
+body.dark-mode select {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+body.dark-mode .linked-order {
+    background: #334155 !important;
+    color: #f1f5f9;
+}
+/* MOBILE TICKET DESIGN START */
+
+@media (max-width: 767px) {
+    #tickets .table-scroll {
+        overflow-x: visible;
+    }
+
+    #tickets table,
+    #tickets tbody {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+    }
+
+    #tickets thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    #tickets tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 14px;
+        margin-bottom: 16px;
+        border: 1px solid #64748b;
+        border-radius: 12px;
+    }
+
+    #tickets tbody td {
+        display: block;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 6px 0;
+        border: none;
+        text-align: left !important;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #tickets td:nth-child(3),
+    #tickets td:nth-child(4),
+    #tickets td:nth-child(7),
+    #tickets td:nth-child(8),
+    #tickets td[colspan] {
+        grid-column: 1 / -1;
+    }
+
+    #tickets td::before {
+        display: block;
+        font-size: 12px;
+        font-weight: bold;
+        opacity: 0.75;
+        margin-bottom: 5px;
+    }
+
+    #tickets td:nth-child(1)::before {content: "Ticket ID";}
+    #tickets td:nth-child(2)::before {content: "Customer";}
+    #tickets td:nth-child(3)::before {content: "Subject";}
+    #tickets td:nth-child(4)::before {content: "Description";}
+    #tickets td:nth-child(5)::before {content: "Category";}
+    #tickets td:nth-child(6)::before {content: "Priority";}
+    #tickets td:nth-child(7)::before {content: "Status";}
+    #tickets td:nth-child(8)::before {content: "Action";}
+    #tickets td[colspan]::before {content: none;}
+
+    #tickets td select,
+    #tickets td button {
+        max-width: 100%;
+    }
+}
+
+/* MOBILE TICKET DESIGN END */
+#tickets .ticket-toggle-cell {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    #tickets .ticket-collapsible {
+        padding: 12px;
+        gap: 4px 10px;
+        margin-bottom: 12px;
+    }
+
+    #tickets .ticket-collapsible td {
+        padding: 4px 0;
+    }
+
+    #tickets .ticket-collapsible:not(.expanded) td:nth-child(4),
+    #tickets .ticket-collapsible:not(.expanded) td:nth-child(8) {
+        display: none;
+    }
+
+    #tickets .ticket-toggle-cell {
+        display: block !important;
+        grid-column: 1 / -1;
+    }
+
+    .ticket-toggle-btn {
+        width: 100%;
+        padding: 10px;
+        background: transparent;
+        color: inherit;
+        border: 1px solid #64748b;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+}
 </style>
 </head>
 
@@ -367,16 +535,7 @@ footer{
     <header class="topbar">
         <h3>Support Agent Dashboard</h3>
 
-        <div class="profile">
-            <div class="avatar">
-                {{ user.username|first|upper }}
-            </div>
-
-            <div>
-                <strong>{{ user.username }}</strong><br>
-                <small>Support Agent</small>
-            </div>
-        </div>
+       {% include 'tickets/common_profile.html' %}
     </header>
 
     <div class="container">
@@ -388,30 +547,30 @@ footer{
 
         <div class="stats">
 
-            <div class="card">
-                <h3>Assigned Tickets</h3>
-                <p>{{ total }}</p>
-            </div>
+           <div class="card" style="border-left:4px solid #3b82f6;">
+    <h3>Assigned Tickets</h3>
+    <p style="color:#3b82f6;">{{ total }}</p>
+</div>
 
-            <div class="card">
-                <h3>Open</h3>
-                <p>{{ open_count }}</p>
-            </div>
+<div class="card" style="border-left:4px solid #f59e0b;">
+    <h3>Open</h3>
+    <p style="color:#d97706;">{{ open_count }}</p>
+</div>
 
-            <div class="card">
-                <h3>In Progress</h3>
-                <p>{{ in_progress }}</p>
-            </div>
+<div class="card" style="border-left:4px solid #0ea5e9;">
+    <h3>In Progress</h3>
+    <p style="color:#0284c7;">{{ in_progress }}</p>
+</div>
 
-            <div class="card">
-                <h3>Resolved</h3>
-                <p>{{ resolved }}</p>
-            </div>
+<div class="card" style="border-left:4px solid #16a34a;">
+    <h3>Resolved</h3>
+    <p style="color:#16a34a;">{{ resolved }}</p>
+</div>
 
-            <div class="card">
-                <h3>Closed</h3>
-                <p>{{ closed }}</p>
-            </div>
+<div class="card" style="border-left:4px solid #a855f7;">
+    <h3>Closed</h3>
+    <p style="color:#a855f7;">{{ closed }}</p>
+</div>
 
         </div>
 
@@ -450,7 +609,7 @@ footer{
                             <td class="description">
     {{ complaint.description }}
     {% if complaint.order %}
-<div style="margin-top:8px; padding:10px; background:#eff6ff; border-radius:8px;">
+<div class="linked-order" style="margin-top:8px; padding:10px; background:#eff6ff; border-radius:8px;">
     <strong>Linked Order Details</strong><br>
     Order ID: #{{ complaint.order.id }}<br>
     Product: {{ complaint.order.product.name }}<br>
@@ -569,6 +728,30 @@ window.addEventListener("pageshow", function(event) {
     if (event.persisted) {
         window.location.reload();
     }
+});
+</script>
+{% load static %}<script src="{% static 'tickets/theme.js' %}"></script>
+<script>
+document.querySelectorAll("#tickets tbody tr").forEach(row => {
+    if (row.cells.length !== 8) return;
+
+    const cell = row.insertCell();
+    cell.className = "ticket-toggle-cell";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ticket-toggle-btn";
+    btn.textContent = "View Details";
+    btn.setAttribute("aria-expanded", "false");
+    cell.appendChild(btn);
+
+    row.classList.add("ticket-collapsible");
+
+    btn.addEventListener("click", () => {
+        const opened = row.classList.toggle("expanded");
+        btn.textContent = opened ? "Hide Details" : "View Details";
+        btn.setAttribute("aria-expanded", String(opened));
+    });
 });
 </script>
 
