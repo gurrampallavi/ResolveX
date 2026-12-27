@@ -143,8 +143,6 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.environ.get('RESOLVEX_EMAIL_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('RESOLVEX_EMAIL_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-EMAIL_TIMEOUT = 30
-
 # Complaint attachment storage
 MEDIA_ROOT = BASE_DIR / 'private_media'
 MEDIA_URL = '/media/'
@@ -163,3 +161,7 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Static files for deployment
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+TICKET_EMAIL_ENABLED = config("TICKET_EMAIL_ENABLED", default=True, cast=bool)
+
+EMAIL_TIMEOUT = config("EMAIL_TIMEOUT", default=5, cast=int)

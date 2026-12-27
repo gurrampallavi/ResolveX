@@ -6,6 +6,10 @@ logger = logging.getLogger(__name__)
 
 
 def send_ticket_email(complaint, subject, message):
+    if not getattr(settings, "TICKET_EMAIL_ENABLED", True):
+        logger.info("Ticket email disabled by configuration")
+        return False
+
     email = complaint.customer.email
 
     if not email:
