@@ -256,17 +256,91 @@ body > footer {
     flex-shrink: 0;
 }
 </style>
+<style>
+.shop-message {
+    background: #e0e7ff;
+    color: #1e40af;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+body.dark-mode .shop-message {
+    background: #1e293b;
+    color: #bfdbfe;
+}
+
+.shop-message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+body.dark-mode .shop-message.success {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.shop-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+body.dark-mode .shop-message.error {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+</style>
+<style>
+.shop-account {
+    display: contents;
+}
+
+@media (min-width: 768px) {
+    .shop-header .shop-account {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        order: 3;
+        margin-left: auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .shop-header .shop-account #themeToggle {
+        order: 1;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .shop-header .shop-account .shop-welcome {
+        order: 2;
+        margin: 0;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@media (min-width: 1000px) {
+    .shop-header .shop-account {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        margin-left: 0;
+    }
+}
+</style>
 </head>
 <body>
 <header class="shop-header">
 
     <div class="logo">Shopora</div>
 
-    {% if user.is_authenticated %}
-    <div class="shop-welcome">
-        Welcome, {{ user.username }}
-    </div>
-    {% endif %}
+    
 
     <nav>
     <a href="/shop/">
@@ -311,12 +385,19 @@ body > footer {
     </a>
 </nav>
 
+    <div class="shop-account">
     <button type="button" class="theme-toggle"
         id="themeToggle"
         onclick="toggleTheme()"
         title="Dark Mode"
         aria-label="Dark Mode">🌙</button>
 
+    {% if user.is_authenticated %}
+    <div class="shop-welcome">
+        Welcome, {{ user.username }}
+    </div>
+    {% endif %}
+</div>
 </header>
 <section class="hero">
 <h1>Shop Smart. Live Better.</h1>
@@ -325,7 +406,7 @@ body > footer {
 </section>
 <main>
     {% for message in messages %}
-<div style="background:#e0e7ff;padding:15px;border-radius:8px;margin-bottom:20px;">
+<div class="shop-message {{ message.tags }}" role="status">
     {{ message }}
 </div>
 {% endfor %}
