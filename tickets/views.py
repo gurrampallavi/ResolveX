@@ -8,7 +8,16 @@ from .models import TicketMessage, Notification
 from .utils import send_ticket_email
 
 def home(request):
-    return render(request, 'tickets/home.html')
+    is_support_agent = (
+        request.user.is_authenticated
+        and request.user.groups.filter(
+            name='Support Agents'
+        ).exists()
+    )
+
+    return render(request, 'tickets/home.html', {
+        'is_support_agent': is_support_agent
+    })
 
 
 def register(request):

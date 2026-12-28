@@ -395,6 +395,52 @@ body.dark-mode .hero .tag {
         margin: 0;
     }
 }
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+body > footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+.home-account {
+    display: contents;
+}
+
+@media (max-width: 767px) {
+    .home-account {
+        display: flex;
+        flex: 0 0 100%;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .home-account .username {
+        flex: 1;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .home-account .theme-toggle,
+    .home-account form {
+        flex-shrink: 0;
+        margin: 0;
+        width: auto;
+    }
+}
+@media (min-width: 768px) {
+    .menu > a.btn:has(+ #themeToggle) {
+        order: 2;
+    }
+
+    .menu > #themeToggle {
+        order: 1;
+    }
+}
 </style>
 </head>
 
@@ -412,13 +458,14 @@ body.dark-mode .hero .tag {
 
         {% if user.is_authenticated %}
 
-            <a href="{% url 'customer_dashboard' %}">My Complaints</a>
-
-            {% for group in user.groups.all %}
-                {% if group.name == 'Support Agents' %}
-                    <a href="{% url 'agent_dashboard' %}">Agent Dashboard</a>
-                {% endif %}
-            {% endfor %}
+           {% if is_support_agent %}
+    <a href="{% url 'agent_dashboard' %}">Dashboard</a>
+{% elif user.is_staff %}
+    <a href="{% url 'admin:index' %}">Dashboard</a>
+{% else %}
+    <a href="{% url 'customer_dashboard' %}">My Complaints</a>
+{% endif %}
+            <div class="home-account">
 
             <span class="username">
                 Welcome, {{ user.username }}
@@ -444,6 +491,7 @@ body.dark-mode .hero .tag {
     {% csrf_token %}
     <button class="btn" type="submit">Logout</button>
 </form>
+</div>
 {% endif %}
     </div>
 </nav>
