@@ -135,14 +135,26 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 import os
 
-# Gmail SMTP Configuration
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# Email Configuration
+EMAIL_BACKEND = config(
+    "EMAIL_BACKEND",
+    default="django.core.mail.backends.smtp.EmailBackend"
+)
+
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.environ.get('RESOLVEX_EMAIL_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('RESOLVEX_EMAIL_PASSWORD')
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+BREVO_API_KEY = config("BREVO_API_KEY", default="")
+BREVO_SENDER_EMAIL = config("BREVO_SENDER_EMAIL", default="")
+
+DEFAULT_FROM_EMAIL = (
+    BREVO_SENDER_EMAIL
+    if EMAIL_BACKEND == "tickets.email_backend.BrevoEmailBackend"
+    else EMAIL_HOST_USER
+)
 # Complaint attachment storage
 MEDIA_ROOT = BASE_DIR / 'private_media'
 MEDIA_URL = '/media/'
