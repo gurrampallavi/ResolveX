@@ -473,7 +473,8 @@ def ticket_chat(request, pk):
     )
 
     if not (is_customer or is_agent):
-        return HttpResponseForbidden("Access denied.")
+        from django.core.exceptions import PermissionDenied
+        raise PermissionDenied
 
     can_send = complaint.status in ['Open', 'In Progress']
 
