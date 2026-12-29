@@ -253,15 +253,14 @@ body.dark-mode .linked-order {
             Resolve<span style="color:#818cf8;">X</span>
         </a>
 <div style="display:flex; align-items:center; gap:10px;">
-    <span>Welcome, {{ user.username }}</span>
-
-    <button type="button" class="theme-toggle"
+   <button type="button" class="theme-toggle" style="position:relative; top:3px;"
         id="themeToggle"
         onclick="toggleTheme()"
         title="Dark Mode"
         aria-label="Dark Mode">
         🌙
     </button>
+    <span>Welcome, {{ user.username }}</span>
 </div>
     </div>
 
