@@ -284,6 +284,7 @@ body.dark-mode .linked-order {
 <form method="POST" enctype="multipart/form-data"
       action="{% url 'submit_complaint' %}{% if order %}?order_id={{ order.id }}{% endif %}">
     {% csrf_token %}
+    <input type="hidden" name="submission_token" value="{{ submission_token }}">
 
     {{ form.as_p }}
 

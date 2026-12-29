@@ -60,10 +60,19 @@ from .forms import ComplaintForm
 from shop.models import Order
 from django.shortcuts import get_object_or_404
 
+from uuid import UUID, uuid4
+from django.db import IntegrityError, transaction
+from django.views.decorators.cache import never_cache
+
+@never_cache
 @login_required(login_url='login')
 def submit_complaint(request):
+    from django.contrib.auth import get_user_model
+    from .models import Complaint, TicketActivity
+
     order = None
     order_id = request.GET.get('order_id')
+    submission_token = uuid4()
 
     if order_id:
         order = get_object_or_404(
@@ -75,50 +84,90 @@ def submit_complaint(request):
     if request.method == 'POST':
         form = ComplaintForm(request.POST, request.FILES)
 
-        if form.is_valid():
-            complaint = form.save(commit=False)
-            complaint.customer = request.user
-            complaint.order = order
-            from django.contrib.auth import get_user_model
-
-            agents = get_user_model().objects.filter(
-                groups__name='Support Agents',
-                is_active=True
+        try:
+            submission_token = UUID(
+                request.POST.get('submission_token', '')
             )
+        except ValueError:
+            form.add_error(None, 'Please submit the complaint again.')
+        else:
+            if Complaint.objects.filter(
+                customer=request.user,
+                submission_token=submission_token
+            ).exists():
+                return redirect('customer_dashboard')
 
-            if agents.exists():
-                complaint.assigned_to = min(
-                    agents,
-                    key=lambda agent: Complaint.objects.filter(
-                        assigned_to=agent,
-                        status__in=['Open', 'In Progress']
-                    ).count()
+            if form.is_valid():
+                complaint = form.save(commit=False)
+                complaint.customer = request.user
+                complaint.order = order
+                complaint.submission_token = submission_token
+
+                agents = get_user_model().objects.filter(
+                    groups__name='Support Agents',
+                    is_active=True
                 )
-            complaint.save()
-            from .models import TicketActivity
 
-            TicketActivity.objects.create(
-                complaint=complaint,
-                performed_by=request.user,
-                action="Complaint Created"
-            )
-            send_ticket_email(
-    complaint,
-    f"ResolveX - Complaint {complaint.ticket_id} Received",
-    f"Dear {request.user.username},\n\n"
-    f"Your complaint has been successfully registered.\n"
-    f"Ticket ID: {complaint.ticket_id}\n"
-    f"Subject: {complaint.subject}\n"
-    f"Status: {complaint.status}\n\n"
-    "Thank you,\nResolveX Support Team"
-)
-            return redirect('customer_dashboard')
+                if agents.exists():
+                    complaint.assigned_to = min(
+                        agents,
+                        key=lambda agent: Complaint.objects.filter(
+                            assigned_to=agent,
+                            status__in=['Open', 'In Progress']
+                        ).count()
+                    )
+
+                attachment = form.cleaned_data.get('attachment')
+                complaint.attachment = ''
+
+                try:
+                    with transaction.atomic():
+                        complaint.save(force_insert=True)
+
+                        TicketActivity.objects.create(
+                            complaint=complaint,
+                            performed_by=request.user,
+                            action='Complaint Created'
+                        )
+
+                        if attachment:
+                            complaint.attachment = attachment
+                            complaint.save(update_fields=['attachment'])
+
+                except IntegrityError:
+                    duplicates = Complaint.objects.filter(
+                        submission_token=submission_token
+                    )
+
+                    if duplicates.filter(customer=request.user).exists():
+                        return redirect('customer_dashboard')
+
+                    if not duplicates.exists():
+                        raise
+
+                    submission_token = uuid4()
+                    form.add_error(None, 'Please submit the complaint again.')
+
+                else:
+                    send_ticket_email(
+                        complaint,
+                        f"ResolveX - Complaint {complaint.ticket_id} Received",
+                        f"Dear {request.user.username},\n\n"
+                        f"Your complaint has been successfully registered.\n"
+                        f"Ticket ID: {complaint.ticket_id}\n"
+                        f"Subject: {complaint.subject}\n"
+                        f"Status: {complaint.status}\n\n"
+                        "Thank you,\nResolveX Support Team"
+                    )
+
+                    return redirect('customer_dashboard')
     else:
         form = ComplaintForm()
 
     return render(request, 'tickets/submit_complaint.html', {
         'form': form,
-        'order': order
+        'order': order,
+        'submission_token': submission_token
     })
 from .models import Complaint
 from django.views.decorators.cache import never_cache

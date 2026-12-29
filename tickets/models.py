@@ -64,6 +64,7 @@ class Complaint(models.Model):
         blank=True,
         related_name='complaints'
     )
+    submission_token = models.UUIDField(unique=True, null=True, blank=True, editable=False)
 
     subject = models.CharField(max_length=200)
     
