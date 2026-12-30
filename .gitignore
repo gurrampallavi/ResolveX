@@ -5,3 +5,10 @@ __pycache__/
 private_media/
 db.sqlite3
 staticfiles/
+*.sql
+*.sql.gz
+*.dump
+*.pem
+*.key
+.env.*
+!.env.example
